@@ -21,7 +21,7 @@ Contributions that belong elsewhere:
 ## Getting started
 
 ```bash
-git clone https://github.com/vericto/vericto-engine
+git clone https://github.com/vericto/engine
 cd vericto-engine
 
 # Build

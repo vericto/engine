@@ -36,7 +36,7 @@ signing.
 ## Storage, visibility and international processing
 
 The data is stored in `signatures/v1.1/cla.json` on the `cla-signatures` branch
-of GitHub repository `vericto/vericto-engine`. Because the repository is
+of GitHub repository `vericto/engine`. Because the repository is
 public, the signature record may be publicly visible. GitHub also stores the
 pull request and signature comment under its own terms and privacy statement.
 

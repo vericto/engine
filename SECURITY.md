@@ -11,7 +11,7 @@ Report it privately, by either channel:
 
 - Email **security@vericto.com**.
 - Open a private report on GitHub:
-  [Report a vulnerability](https://github.com/vericto/vericto-engine/security/advisories/new)
+  [Report a vulnerability](https://github.com/vericto/engine/security/advisories/new)
   (Security tab → "Report a vulnerability"). Only the maintainers can see it.
 
 Include:

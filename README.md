@@ -2,7 +2,7 @@
 
 > Deterministic SQL AST evaluation engine — the open-source core of [Vericto](https://vericto.com).
 
-[![CI](https://github.com/vericto/vericto-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/vericto/vericto-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/vericto/engine/actions/workflows/ci.yml/badge.svg)](https://github.com/vericto/engine/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSING.md)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 
@@ -33,7 +33,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-vericto-engine = { git = "https://github.com/vericto/vericto-engine", tag = "v5.1.0" }
+vericto-engine = { git = "https://github.com/vericto/engine", tag = "v5.1.0" }
 ```
 
 ### Quick example
