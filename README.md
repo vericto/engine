@@ -1,16 +1,44 @@
 # vericto-engine
 
-> Deterministic SQL AST evaluation engine — the open-source core of [Vericto](https://vericto.com).
+> Stops an AI agent from running the query that empties your table — before the
+> database sees it. The open-source core of [Vericto](https://vericto.com).
 
 [![CI](https://github.com/vericto/engine/actions/workflows/ci.yml/badge.svg)](https://github.com/vericto/engine/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSING.md)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
 
-`vericto-engine` parses each SQL query into its full Abstract Syntax Tree using
-[pg_query](https://github.com/pganalyze/pg_query.rs) (PostgreSQL's own internal
-parser) and [sqlparser-rs](https://github.com/sqlparser-rs/sqlparser-rs), then
-evaluates it against a ruleset **deterministically** — the same input always
-produces the same result, with no ML and no thresholds.
+![vericto-engine evaluating three statements: a DELETE with no WHERE is blocked by VERICTO-001 with a suggested fix, a filtered UPDATE is allowed, and a script that drops a table and rewrites every balance is blocked on VERICTO-010 with two more violations listed](assets/engine-demo.gif)
+
+Hand an agent a database connection and it will eventually write
+`DELETE FROM users` with no `WHERE`, or `UPDATE accounts SET balance = 0`.
+`vericto-engine` reads the statement's meaning and answers **Block**, **Flag** or
+**Allow** before it runs.
+
+- **It reads the query, not the string.** Each statement is parsed into its full
+  Abstract Syntax Tree with [pg_query](https://github.com/pganalyze/pg_query.rs)
+  (PostgreSQL's own internal parser) and
+  [sqlparser-rs](https://github.com/sqlparser-rs/sqlparser-rs), so
+  `WHERE 1=1`, a tautology hidden in a subquery and a `LIMIT` on the wrong side
+  of a `UNION` are all seen for what they are.
+- **The same query always gets the same answer.** No ML, no thresholds, no
+  sampling — which is what makes a verdict reviewable, and testable in CI.
+- **It says why, and what to run instead.** The verdict carries the rule, the AST
+  path that triggered it and a suggested safe rewrite.
+- **42 built-in rules**, six dialects (Postgres, MySQL, Oracle, SQL Server,
+  Snowflake, SQLite), custom rules in YAML and business policies in CEL.
+- **No network, no state.** A library call: SQL in, verdict out, microseconds.
+
+Try it on your own SQL without writing any Rust:
+
+```bash
+cargo run --quiet --example evaluate -- "DELETE FROM users"
+```
+
+This crate is consumed by:
+- **[vericto-proxy](https://github.com/vericto/proxy)** — TCP wire-protocol proxy deployed in customer infrastructure
+- **vericto-eval** (private) — HTTP evaluation sidecar used by the Vericto SaaS API
+
+### On false positives
 
 Deterministic is not the same as free of false positives. Every false positive
 found so far has been fixed with a regression test that pins it, for example
@@ -20,10 +48,6 @@ VERICTO-010 on `DROP VIEW` / `DROP FUNCTION`, VERICTO-040 on a filtered
 blocks, set `monitor_mode` on the `EnforcementPolicy`: a rule match that would
 block is reported as a `Flag` instead (a parse error still follows the host's
 `parse_error` setting).
-
-This crate is consumed by:
-- **[vericto-proxy](https://github.com/vericto/vericto-proxy)** — TCP wire-protocol proxy deployed in customer infrastructure
-- **vericto-eval** (private) — HTTP evaluation sidecar used by the Vericto SaaS API
 
 ---
 
@@ -275,7 +299,7 @@ Low/Informational → Monitor).
 The host application owns the rule *catalogue* (which codes are active, with
 what severity/action per workspace); the engine owns the *detection logic*. The
 proxy's built-in fallback catalogue
-([`vericto-proxy/src/tcp/evaluator.rs`](https://github.com/vericto/vericto-proxy))
+([`vericto-proxy/src/tcp/evaluator.rs`](https://github.com/vericto/proxy))
 mirrors this table verbatim.
 
 ## What counts as always-true
