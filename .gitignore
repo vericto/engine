@@ -8,7 +8,9 @@
 .vscode/
 *.swp
 Cargo.lock
-# Internal/working docs — not versioned
-docs/
+# Internal/working docs — not versioned. docs/ itself is versioned and holds the
+# reference pages the README links to, as it does in vericto/proxy, vericto/cli
+# and vericto/python-sdk; only this subdirectory is scratch.
+docs/internal/
 # Local agent instructions — not versioned
 CLAUDE.md
