@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`cargo run --example evaluate` evaluates SQL from the command line.** The
+  crate is a library, so trying it meant writing a program first; this is that
+  program. SQL comes from the arguments or stdin, `--dialect` takes any of the
+  six, and the exit code is 0 for Allow, 1 for Flag or Monitor and 2 for Block,
+  so a shell can gate on it. It prints the decision with the rule, the AST path,
+  the estimated rows, the suggested rewrite and the ruleset version.
+- A recording of that example under the README title, and
+  `tests/example_evaluate.rs` pinning the three verdicts it shows. `cargo clippy
+  --all-targets` kept the example compiling but nothing ran it, so a changed
+  verdict would have left the recording claiming something the engine no longer
+  does.
+- `.github/workflows/startup-failure-guard.yml`, a daily check that fails when a
+  workflow run in this repository could not start. GitHub began blocking
+  `pull_request_target` by default in public repositories on 2026-12-02; the CLA
+  check stopped starting, and because a required check that never reports leaves
+  a pull request waiting rather than failing, it went unnoticed for days.
+
+### Changed
+
+- **The README opens with what the engine prevents** instead of what it is, and
+  the reference moved to `docs/`: per-dialect mask rewrites, agent access
+  semantics, business policies, the always-true edge cases and the Snowflake and
+  SQLite notes. It went from 1,365 lines to 484, and `docs/` is versioned here
+  as it already was in `vericto/proxy` and `vericto/cli`.
+- Two links pointed at `vericto/vericto-proxy`, which redirects; they name
+  `vericto/proxy` now.
+
 ## [5.1.0] — 2026-11-15
 
 **Statements that empty, drop or rewrite every row with no scope are caught in

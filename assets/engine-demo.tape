@@ -19,13 +19,13 @@ Require cargo
 Set Shell bash
 Set FontSize 17
 Set Width 1120
-Set Height 560
+Set Height 680
 Set Padding 18
 Set Theme "Catppuccin Mocha"
 Set TypingSpeed 42ms
 
 Hide
-Type "export PATH=$PWD/target/release/examples:$PATH && clear"
+Type "export PATH=$PWD/target/release/examples:$PATH PS1='\n$ ' && clear"
 Enter
 Show
 
