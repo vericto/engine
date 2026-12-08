@@ -230,9 +230,11 @@ fn business_policy_example() {
         evaluate_with_context,
     };
 
-    let readme = include_str!("../README.md");
-    let start = readme.find("## Business policies (CEL)").expect("section");
-    let block = &readme[start..];
+    // The YAML moved to docs/BUSINESS_POLICIES.md when the README was split; this
+    // still guards the documented policy against the real API, at its new home.
+    let doc = include_str!("../docs/BUSINESS_POLICIES.md");
+    let start = doc.find("# Business policies (CEL)").expect("section");
+    let block = &doc[start..];
     let yaml_start = block.find("```yaml\n").expect("yaml block") + "```yaml\n".len();
     let yaml = &block[yaml_start..yaml_start + block[yaml_start..].find("```").unwrap()];
 
